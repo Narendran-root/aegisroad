@@ -1,1 +1,70 @@
-# aegisroad
+# AegisRoad
+
+**AI Road Incident Intelligence Network — BUILD 2036 prototype**
+
+AegisRoad is a decision-support prototype that demonstrates how vehicle telemetry and location context can be combined to flag a possible road incident for human review.
+
+## Demo overview
+
+This repository has two separate simulations:
+
+1. **ESP32 vehicle node (Wokwi):** virtual ESP32 + MPU6050 + incident LED and buzzer. The firmware reports GPS-tagged telemetry to Serial and raises a potential incident when simulated acceleration crosses a demonstration threshold.
+2. **Incident dashboard (browser):** local GPS/IMU/speed scenarios, a route view, evidence breakdown, connectivity-loss handling, and operator verify/dismiss controls.
+
+The simulations are not live-connected. The Raspberry Pi gateway in the dashboard is a software role, not a virtual Raspberry Pi computer. The dashboard runs its own sample scenarios.
+
+## Run the dashboard
+
+No package installation or backend is required.
+
+1. Download or clone the repository.
+2. Open `index.html` in Chrome or Edge.
+3. Select **Normal ride**, **Crash-like event**, or **Signal interruption**.
+4. Click **Run scenario**. In the crash scenario, review the evidence and try **Verify incident** or **Dismiss alert**.
+
+The dashboard is static HTML, CSS, and JavaScript. The Google Fonts import is optional; system fallback fonts are used offline.
+
+## Run the ESP32 simulation
+
+See [`wokwi/README.md`](wokwi/README.md) for the circuit setup. In brief, create an ESP32 Arduino project at [Wokwi](https://wokwi.com/esp32), copy in `wokwi/sketch.ino`, `wokwi/diagram.json`, and the dependencies in `wokwi/libraries.txt`, then start the simulation. Open the MPU6050 controls and change `accelX` from `0` to `4.0` to trigger the LED, buzzer, and Serial alert.
+
+## Record the demo
+
+Follow [`demo-script.md`](demo-script.md) for a 90-second walkthrough. The recommended video shows the Wokwi circuit first, then the separate dashboard simulation. State clearly that the two are not live-connected.
+
+## Architecture and data
+
+[`architecture.md`](architecture.md) describes the prototype boundary, event payload shape, and a plan for evaluating a later implementation. The intended system flow is:
+
+```text
+Vehicle GPS + IMU → gateway validation/buffering → incident evidence fusion → human review
+```
+
+## Current scope and limitations
+
+- All dashboard coordinates, telemetry, and incident scenarios are synthetic.
+- The Wokwi GPS coordinates are hard-coded demo values; no GPS receiver or live location is simulated.
+- Dashboard incident scores are illustrative rule-based scenario values, not calibrated probabilities or machine-learning output.
+- No trained classifier, YOLO vision model, production API/database, real ESP32-to-dashboard transport, or emergency-service integration is included.
+- The prototype is not a safety system. An incident indication requires human assessment; it must not be used for real emergency decisions.
+- No accuracy, latency, false-alert, or localization benchmarks have been measured.
+
+## Repository layout
+
+```text
+.
+├── index.html          # Dashboard interface
+├── style.css           # Dashboard styling
+├── app.js              # Scenario simulation and review controls
+├── architecture.md     # System flow and future evaluation plan
+├── demo-script.md      # Video narration and capture plan
+└── wokwi/
+    ├── diagram.json    # ESP32, MPU6050, LED, resistor, and buzzer
+    ├── sketch.ino      # ESP32 telemetry and demo alert logic
+    ├── libraries.txt   # Wokwi Arduino library dependencies
+    └── README.md       # Wokwi setup instructions
+```
+
+## License
+
+This project is provided under the MIT License. See [`LICENSE`](LICENSE).
