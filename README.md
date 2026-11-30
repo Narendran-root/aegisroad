@@ -28,6 +28,17 @@ The dashboard is static HTML, CSS, and JavaScript. The Google Fonts import is op
 
 See [`wokwi/README.md`](wokwi/README.md) for the circuit setup. In brief, create an ESP32 Arduino project at [Wokwi](https://wokwi.com/esp32), copy in `wokwi/sketch.ino`, `wokwi/diagram.json`, and the dependencies in `wokwi/libraries.txt`, then start the simulation. Open the MPU6050 controls and change `accelX` from `0` to `4.0` to trigger the LED, buzzer, and Serial alert.
 
+## Optional YOLO evaluation
+
+An optional pretrained YOLO26n evaluation was run on Ultralytics COCO8 (4 validation images, 17 instances). It completed with precision 0.551, recall 0.962, mAP50 0.948 and mAP50–95 0.675. These results are a tiny general-object smoke check; they do not measure AegisRoad crash or hazard detection. The weights are pretrained on COCO and are not integrated into the dashboard. See [`evaluation/README.md`](evaluation/README.md) and the [saved evaluation report](evaluation/results/coco8_yolo26n.json).
+
+To rerun:
+
+```powershell
+python -m pip install -r evaluation\requirements-yolo.txt
+python evaluation\run_yolo_eval.py
+```
+
 ## Record the demo
 
 Follow [`demo-script.md`](demo-script.md) for a 90-second walkthrough. The recommended video shows the Wokwi circuit first, then the separate dashboard simulation. State clearly that the two are not live-connected.
@@ -45,9 +56,9 @@ Vehicle GPS + IMU → gateway validation/buffering → incident evidence fusion 
 - All dashboard coordinates, telemetry, and incident scenarios are synthetic.
 - The Wokwi GPS coordinates are hard-coded demo values; no GPS receiver or live location is simulated.
 - Dashboard incident scores are illustrative rule-based scenario values, not calibrated probabilities or machine-learning output.
-- No trained classifier, YOLO vision model, production API/database, real ESP32-to-dashboard transport, or emergency-service integration is included.
+- No crash/hazard-trained model, YOLO integration in the dashboard, production API/database, real ESP32-to-dashboard transport, or emergency-service integration is included.
 - The prototype is not a safety system. An incident indication requires human assessment; it must not be used for real emergency decisions.
-- No accuracy, latency, false-alert, or localization benchmarks have been measured.
+- No AegisRoad-specific accuracy, latency, false-alert, or localization benchmarks have been measured.
 
 ## Repository layout
 
